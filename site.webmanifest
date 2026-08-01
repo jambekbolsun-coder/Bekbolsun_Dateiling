@@ -1,0 +1,9 @@
+{
+  "name": "Bekbolsun Deteiling",
+  "short_name": "Bekbolsun",
+  "start_url": "./#/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e10d1b",
+  "description": "Японская автокосметика и детейлинг в Кыргызстане"
+}

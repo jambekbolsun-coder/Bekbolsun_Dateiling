@@ -1,0 +1,47 @@
+const { createElement: h } = React;
+
+window.BekIcon = function BekIcon({ name, size = 22, strokeWidth = 1.8, className = '', filled = false }) {
+  const common = { width: size, height: size, viewBox: '0 0 24 24', fill: filled ? 'currentColor' : 'none', stroke: 'currentColor', strokeWidth, strokeLinecap: 'round', strokeLinejoin: 'round', className, 'aria-hidden': 'true' };
+  const paths = {
+    search: [<circle key="a" cx="11" cy="11" r="7"/>, <path key="b" d="m20 20-3.5-3.5"/>],
+    cart: [<path key="a" d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 7H6"/>, <circle key="b" cx="10" cy="20" r="1"/>, <circle key="c" cx="18" cy="20" r="1"/>],
+    heart: [<path key="a" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>],
+    menu: [<path key="a" d="M4 7h16M4 12h16M4 17h16"/>],
+    x: [<path key="a" d="m6 6 12 12M18 6 6 18"/>],
+    arrow: [<path key="a" d="M5 12h14M13 6l6 6-6 6"/>],
+    chevron: [<path key="a" d="m9 18 6-6-6-6"/>],
+    down: [<path key="a" d="m6 9 6 6 6-6"/>],
+    grid: [<rect key="a" x="4" y="4" width="6" height="6" rx="1"/>, <rect key="b" x="14" y="4" width="6" height="6" rx="1"/>, <rect key="c" x="4" y="14" width="6" height="6" rx="1"/>, <rect key="d" x="14" y="14" width="6" height="6" rx="1"/>],
+    droplets: [<path key="a" d="M12 3s5 5.2 5 9a5 5 0 0 1-10 0c0-3.8 5-9 5-9Z"/>, <path key="b" d="M18 6s3 3.2 3 5.5a3 3 0 0 1-2.2 2.9"/>],
+    sparkles: [<path key="a" d="m12 3 1.2 3.8L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2L12 3Z"/>, <path key="b" d="m19 14 .7 2.3L22 17l-2.3.7L19 20l-.7-2.3L16 17l2.3-.7L19 14Z"/>, <path key="c" d="m5 13 .7 2.3L8 16l-2.3.7L5 19l-.7-2.3L2 16l2.3-.7L5 13Z"/>],
+    disc: [<circle key="a" cx="12" cy="12" r="8"/>, <circle key="b" cx="12" cy="12" r="3"/>, <path key="c" d="M12 4v2M20 12h-2M12 20v-2M4 12h2"/>],
+    shield: [<path key="a" d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"/>, <path key="b" d="m9 12 2 2 4-4"/>],
+    windshield: [<path key="a" d="M4 18 6 7a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 11H4Z"/>, <path key="b" d="M8 15h8"/>],
+    wheel: [<circle key="a" cx="12" cy="12" r="9"/>, <circle key="b" cx="12" cy="12" r="3"/>, <path key="c" d="m12 9 2-5M14 12l6-2M13 14l3 5M10 14l-3 5M9 11 4 9"/>],
+    tool: [<path key="a" d="M14.7 6.3a4 4 0 0 0-5.1 5.1L4 17l3 3 5.6-5.6a4 4 0 0 0 5.1-5.1l-2.4 2.4-3-3 2.4-2.4Z"/>],
+    package: [<path key="a" d="m4 7 8-4 8 4-8 4-8-4Z"/>, <path key="b" d="m4 7 8 4v10l-8-4V7Z"/>, <path key="c" d="m20 7-8 4v10l8-4V7Z"/>],
+    gauge: [<path key="a" d="M5 18a8 8 0 1 1 14 0"/>, <path key="b" d="m12 14 4-4"/>, <path key="c" d="M12 18h.01"/>],
+    sun: [<circle key="a" cx="12" cy="12" r="4"/>, <path key="b" d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>],
+    plus: [<path key="a" d="M12 5v14M5 12h14"/>],
+    minus: [<path key="a" d="M5 12h14"/>],
+    check: [<path key="a" d="m5 12 4 4L19 6"/>],
+    truck: [<path key="a" d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/>, <circle key="b" cx="7" cy="18" r="2"/>, <circle key="c" cx="18" cy="18" r="2"/>],
+    map: [<path key="a" d="M9 18 3 21V6l6-3 6 3 6-3v15l-6 3-6-3Z"/>, <path key="b" d="M9 3v15M15 6v15"/>],
+    clock: [<circle key="a" cx="12" cy="12" r="9"/>, <path key="b" d="M12 7v5l3 2"/>],
+    phone: [<path key="a" d="M5 4h3l1.5 4-2 1.5a15 15 0 0 0 7 7l1.5-2 4 1.5v3c0 1-1 2-2 2C9 20 4 15 3 6c0-1 1-2 2-2Z"/>],
+    instagram: [<rect key="a" x="3" y="3" width="18" height="18" rx="5"/>, <circle key="b" cx="12" cy="12" r="4"/>, <circle key="c" cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>],
+    whatsapp: [<path key="a" d="M20 11.5A8 8 0 0 1 8.1 18.5L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/>, <path key="b" d="M9 8.2c.3-.5.6-.5.9-.2l1 1.7c.2.3.1.6-.2.9l-.6.6c.8 1.5 1.9 2.6 3.4 3.3l.6-.7c.3-.3.6-.4.9-.2l1.7.9c.4.2.4.6.2 1-.5 1-1.4 1.4-2.5 1.2-3.8-.8-6.6-3.4-7.5-7.1-.2-.7.2-1 .1-1.4Z"/>],
+    bot: [<rect key="a" x="4" y="7" width="16" height="12" rx="4"/>, <path key="b" d="M12 3v4M9 12h.01M15 12h.01M8 16c2.7 1.4 5.3 1.4 8 0"/>],
+    star: [<path key="a" d="m12 3 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.4-4.2 6-.9L12 3Z"/>],
+    filter: [<path key="a" d="M4 6h16M7 12h10M10 18h4"/>],
+    list: [<path key="a" d="M8 6h12M8 12h12M8 18h12"/>, <circle key="b" cx="4" cy="6" r="1" fill="currentColor" stroke="none"/>, <circle key="c" cx="4" cy="12" r="1" fill="currentColor" stroke="none"/>, <circle key="d" cx="4" cy="18" r="1" fill="currentColor" stroke="none"/>],
+    trash: [<path key="a" d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/>],
+    user: [<circle key="a" cx="12" cy="8" r="4"/>, <path key="b" d="M4 21a8 8 0 0 1 16 0"/>],
+    tag: [<path key="a" d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9Z"/>, <circle key="b" cx="8" cy="8" r="1"/>],
+    home: [<path key="a" d="m3 11 9-8 9 8v10h-6v-6H9v6H3V11Z"/>],
+    box: [<path key="a" d="M4 5h16v14H4zM4 9h16M9 5v4"/>],
+    info: [<circle key="a" cx="12" cy="12" r="9"/>, <path key="b" d="M12 11v6M12 7h.01"/>],
+    sort: [<path key="a" d="M8 6h10M8 12h7M8 18h4M4 5v14m0 0-2-2m2 2 2-2"/>],
+  };
+  return <svg {...common}>{paths[name] || paths.info}</svg>;
+};
